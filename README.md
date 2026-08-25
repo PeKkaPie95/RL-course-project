@@ -45,11 +45,13 @@ EE675-RL-course-project/
 
 ### Assignment 1: MDP Planning and Model Estimation
 
-Focuses on dynamic programming and empirical transition estimation on an $N \times N$ grid-world where state dimension scales as $\mathcal{O}(N^4)$.
+Focuses on dynamic programming and empirical transition estimation on an $N \times N$ grid-world where the state space scales as $\mathcal{O}(N^4)$.
 
-- **Sparse Transition Kernel ($P$):** Implemented using `scipy.sparse.csr_matrix` to handle memory scaling for grid sizes $N \in \{4, 6, 8, 10, 12\}$.
+- **Sparse Transition Kernel:** Implemented using `scipy.sparse.csr_matrix` to handle memory scaling for grid sizes $N \in \{4, 6, 8, 10, 12\}$.
 - **Policy Evaluation:** Computed closed-form value functions using sparse matrix inversion:
+  
   $$V^\pi = (I - \gamma P^\pi)^{-1} R^\pi$$
+
 - **Dynamic Programming Algorithms:** Implemented Value Iteration (VI) via the Bellman Optimality Operator and Policy Iteration (PI) via alternating policy evaluation and greedy improvement steps.
 - **Empirical Kernel Estimation:** Implemented a generative model Monte Carlo estimator $\hat{P}$ with $K$ samples per state-action pair, evaluating sample efficiency and $\ell_1$-error convergence $\|Q^* - \hat{Q}^*\|_1 \to 0$ as $K \to \infty$.
 
@@ -61,9 +63,13 @@ See [assignment1-mdp-planning/README.md](assignment1-mdp-planning/README.md) for
 
 Implements model-free policy search to train a neural network agent playing as the predator against a stochastic prey.
 
-- **Parameterized Stochastic Policy:** Multi-Layer Perceptron (MLP) mapping 4D state vectors $(x_{pred}, y_{pred}, x_{prey}, y_{prey})$ to Softmax categorical action distributions $\pi_\theta(a|s)$.
+- **Parameterized Stochastic Policy:** Multi-Layer Perceptron (MLP) mapping 4D state vectors $(x_{\text{pred}}, y_{\text{pred}}, x_{\text{prey}}, y_{\text{prey}})$ to Softmax categorical action distributions $\pi_\theta(a|s)$.
 - **Policy Gradient Estimation:** Computed Monte Carlo policy gradient via the REINFORCE score function:
-  $$\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta} \left[ \sum_{t=0}^{T-1} \nabla_\theta \log \pi_\theta(a_t | s_t) \cdot G_t \right], \quad G_t = \sum_{k=t}^{T-1} \gamma^{k-t} R_{k+1}$$
+
+  $$\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta} \left[ \sum_{t=0}^{T-1} \nabla_\theta \log \pi_\theta(a_t | s_t) \cdot G_t \right]$$
+
+  where $G_t = \sum_{k=t}^{T-1} \gamma^{k-t} R_{k+1}$.
+
 - **Optimizer Comparison:** Benchmarked Simple Stochastic Gradient Ascent (SGA) against the Adam Optimizer (adaptive moment estimation), evaluating sample efficiency, convergence stability, and cumulative reward.
 - **Variance Reduction:** Analyzed return standardization techniques $(G_t - \mu) / (\sigma + \epsilon)$ to stabilize policy gradient updates.
 

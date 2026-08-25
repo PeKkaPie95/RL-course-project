@@ -8,7 +8,9 @@ This module contains the implementation of a Markov Decision Process (MDP) frame
 
 - **Grid:** $N \times N$ discrete grid.
 - **State Space $\mathcal{S}$:** Defined by the joint positions of both agents:
+  
   $$s = (x_{\text{pred}}, y_{\text{pred}}, x_{\text{prey}}, y_{\text{prey}}), \quad |\mathcal{S}| = N^4$$
+
 - **Action Space $\mathcal{A}$:** 5 discrete actions for the predator: $\{\text{Stay}, \text{North}, \text{South}, \text{East}, \text{West}\}$.
 - **Prey Motion:** Stochastic movement independent of predator actions.
 - **Reward Function:** Positive reward on capture (predator position = prey position) and step penalty to encourage rapid pursuit.
@@ -33,20 +35,26 @@ Due to the $\mathcal{O}(N^4)$ scaling of the state space, transition matrices gr
 
 ### 1. Exact Policy Evaluation (Q1)
 - Evaluates fixed policies via closed-form linear system solving:
+
   $$V^\pi = (I - \gamma P^\pi)^{-1} R^\pi$$
+
 - Evaluated across grid sizes $N \in \{4, 6, 8, 10, 12\}$.
 - **Outputs:** State value vs. $N$ (`outputs/figures/q1_values.png`) and runtime scaling (`outputs/figures/q1_times.png`).
 
 ### 2. Value Iteration vs. Policy Iteration (Q2)
 - **Value Iteration (VI):** Iterative Bellman optimality backups until tolerance $\epsilon = 10^{-6}$:
+
   $$V_{k+1}(s) = \max_{a \in \mathcal{A}} \left[ R(s, a) + \gamma \sum_{s'} P(s'|s, a) V_k(s') \right]$$
+
 - **Policy Iteration (PI):** Alternating exact policy evaluation and greedy policy improvement.
 - **Verification:** Verified convergence to the same optimal policy and computed $\ell_1$-norm differences $\|Q_{\text{VI}} - Q_{\text{PI}}\|_1 \approx 0$.
 - **Outputs:** L1 difference (`outputs/figures/q2_l1.png`) and execution time comparison (`outputs/figures/q2_times.png`).
 
 ### 3. Empirical Transition Kernel Estimation (Q3)
 - Estimated empirical transition probabilities with $K$ samples per state-action pair:
+
   $$\hat{P}(s' | s, a) = \frac{\text{Count}(s, a \to s')}{K}$$
+
 - Evaluated over multiple random seeds across $K \in \{5, 10, 15, 20, 25\}$.
 - Analyzed variance and statistical convergence of $\|Q^* - \hat{Q}^*\|_1 \to 0$.
 - **Outputs:** $\ell_1$ error with error bars (`outputs/figures/q3_l1.png`).
