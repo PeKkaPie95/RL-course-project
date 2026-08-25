@@ -1,0 +1,31 @@
+﻿# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Large NumPy transition kernels and data arrays (>100MB, recomputable via kernel.py)
+*.npy
+*.npz
+outputs/data/
+**/outputs/data/
+data/
+
+# Virtual Environments (Explicit paths to venv folders, preserving source code modules like env/)
+/.venv/
+/venv/
+/**/venv/
+/**/.venv/
+
+# IDE and Editor configs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Temporary office files
+~$*.docx
+*.tmp

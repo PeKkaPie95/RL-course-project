@@ -1,0 +1,12 @@
+﻿name: ee675-assignment2
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python>=3.8,<3.12
+  - pytorch::pytorch>=2.0.0
+  - pytorch::cpuonly
+  - matplotlib>=3.4.0
+  - numpy
+  - pip

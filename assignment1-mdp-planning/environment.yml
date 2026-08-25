@@ -1,0 +1,10 @@
+﻿name: ee675-assignment1
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python>=3.8,<3.12
+  - numpy<2.0.0
+  - scipy>=1.7.0
+  - matplotlib>=3.4.0
+  - pip
