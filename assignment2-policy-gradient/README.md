@@ -1,10 +1,10 @@
 ﻿# Assignment 2: Deep Policy Gradient RL (REINFORCE)
 
-This module implements a model-free **Policy Gradient (REINFORCE)** reinforcement learning algorithm using PyTorch to solve a 2D stochastic predator-prey grid-world pursuit task.
+This module implements a model-free Policy Gradient (REINFORCE) reinforcement learning algorithm using PyTorch to solve a 2D stochastic predator-prey grid-world pursuit task.
 
 ---
 
-## 🎯 Problem Setting & Objective
+## Problem Setting & Objective
 
 - **Agent:** Predator pursuing a stochastically roaming prey in an $N \times N$ grid ($N=4$).
 - **State Representation:** 4-dimensional vector $s = [x_{\text{pred}}, y_{\text{pred}}, x_{\text{prey}}, y_{\text{prey}}]^T$.
@@ -14,17 +14,17 @@ This module implements a model-free **Policy Gradient (REINFORCE)** reinforcemen
 
 ---
 
-## 🧠 Policy Network Architecture
+## Policy Network Architecture
 
 - **Type:** Multi-Layer Perceptron (MLP) parameterized by $\theta$.
 - **Layers:**
   - Input Layer: 4 units (state coordinates)
-  - Hidden Layer: 64 units with ReLU non-linear activation
+  - Hidden Layer: 64 units with ReLU activation
   - Output Layer: 5 units with Softmax activation producing categorical action probability distribution $\pi_\theta(a|s)$
 
 ---
 
-## 📐 Algorithmic Details & Gradient Estimation
+## Algorithmic Details & Gradient Estimation
 
 ### 1. REINFORCE Policy Gradient Theorem
 The policy gradient is computed from trajectory rollouts $\tau = (s_0, a_0, r_1, \dots, s_{T-1}, a_{T-1}, r_T)$ using the score function trick:
@@ -50,7 +50,7 @@ $$\tilde{G}_t = \frac{G_t - \mu_G}{\sigma_G + 10^{-9}}$$
 
 ---
 
-## 📊 Experimental Results & Plots
+## Experimental Results
 
 | Learning Curve (Smoothed SGA vs. Adam) | Detailed Trajectory Comparison (Raw + Cumulative) |
 | :---: | :---: |
@@ -62,7 +62,7 @@ $$\tilde{G}_t = \frac{G_t - \mu_G}{\sigma_G + 10^{-9}}$$
 
 ---
 
-## 📁 Directory Layout
+## Directory Layout
 
 ```text
 assignment2-policy-gradient/
@@ -74,24 +74,24 @@ assignment2-policy-gradient/
 ├── learning_curve.png             # Smoothed learning curves
 ├── learning_curve_comparison.png  # Detailed dual plot (raw, smoothed, cumulative)
 ├── reports/
-│   └── Assignment_2_Report.pdf    # Comprehensive theoretical & empirical report
-├── requirements.txt               # PyTorch and Matplotlib requirements
+│   └── Assignment_2_Report.pdf    # Theoretical & empirical report
+├── requirements.txt               # Dependencies
 ├── environment.yml                # Conda environment definition
 └── README.md
 ```
 
 ---
 
-## 🏃 How to Run
+## How to Run
 
 1. **Install dependencies:**
    ```bash
    pip install -r requirements.txt
    ```
-   *(For Windows CPU-only PyTorch troubleshooting, run: `pip install torch --index-url https://download.pytorch.org/whl/cpu`)*
+   *(For Windows CPU-only PyTorch troubleshooting: `pip install torch --index-url https://download.pytorch.org/whl/cpu`)*
 
 2. **Execute training & plot generation:**
    ```bash
    python main.py
    ```
-   This will train both Simple SGA and Adam for 1,500 episodes, print progress logs, and automatically generate and save `learning_curve.png` and `learning_curve_comparison.png`.
+   This will train both Simple SGA and Adam for 1,500 episodes, print progress logs, and save `learning_curve.png` and `learning_curve_comparison.png`.

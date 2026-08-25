@@ -1,12 +1,12 @@
 ﻿# Assignment 1: MDP Planning & Transition Kernel Estimation
 
-This module contains the complete implementation of a **Markov Decision Process (MDP)** framework for a 2D stochastic predator-prey grid-world pursuit game.
+This module contains the implementation of a Markov Decision Process (MDP) framework for a 2D stochastic predator-prey grid-world pursuit game.
 
 ---
 
-## 🎯 Problem Formulation & MDP Dynamics
+## Problem Formulation & MDP Dynamics
 
-- **Grid:** $N \times N$ discrete torus/grid.
+- **Grid:** $N \times N$ discrete grid.
 - **State Space $\mathcal{S}$:** Defined by the joint positions of both agents:
   $$s = (x_{\text{pred}}, y_{\text{pred}}, x_{\text{prey}}, y_{\text{prey}}), \quad |\mathcal{S}| = N^4$$
 - **Action Space $\mathcal{A}$:** 5 discrete actions for the predator: $\{\text{Stay}, \text{North}, \text{South}, \text{East}, \text{West}\}$.
@@ -16,20 +16,20 @@ This module contains the complete implementation of a **Markov Decision Process 
 
 ---
 
-## ⚡ Computational Challenges & Engineering Optimizations
+## Computational Details and Optimizations
 
 Due to the $\mathcal{O}(N^4)$ scaling of the state space, transition matrices grow rapidly:
 - For $N=4$: $|\mathcal{S}| = 256$, matrix is $256 \times 256$
 - For $N=8$: $|\mathcal{S}| = 4,096$, matrix is $4,096 \times 4,096$
-- For $N=12$: $|\mathcal{S}| = 20,736$, matrix is $20,736 \times 20,736$ ($> 4.3 \times 10^8$ entries)
+- For $N=12$: $|\mathcal{S}| = 20,736$, matrix is $20,736 \times 20,736$
 
 ### Key Optimizations:
-1. **CSR Sparse Representations:** Built transition probability matrices using `scipy.sparse.csr_matrix` to keep memory within megabytes instead of gigabytes.
-2. **Vectorized NumPy Indexing:** State-to-index transformations and Bellman backups are fully vectorized, avoiding Python nested loops over state spaces.
+1. **CSR Sparse Representations:** Built transition probability matrices using `scipy.sparse.csr_matrix` to keep memory footprint bounded.
+2. **Vectorized Indexing:** State-to-index transformations and Bellman backups are vectorized using NumPy.
 
 ---
 
-## 🔬 Implemented Components & Experiments
+## Implemented Components & Experiments
 
 ### 1. Exact Policy Evaluation (Q1)
 - Evaluates fixed policies via closed-form linear system solving:
@@ -41,11 +41,10 @@ Due to the $\mathcal{O}(N^4)$ scaling of the state space, transition matrices gr
 - **Value Iteration (VI):** Iterative Bellman optimality backups until tolerance $\epsilon = 10^{-6}$:
   $$V_{k+1}(s) = \max_{a \in \mathcal{A}} \left[ R(s, a) + \gamma \sum_{s'} P(s'|s, a) V_k(s') \right]$$
 - **Policy Iteration (PI):** Alternating exact policy evaluation and greedy policy improvement.
-- **Verification:** Verified convergence to the exact same optimal policy and computed $\ell_1$-norm differences $\|Q_{\text{VI}} - Q_{\text{PI}}\|_1 \approx 0$.
+- **Verification:** Verified convergence to the same optimal policy and computed $\ell_1$-norm differences $\|Q_{\text{VI}} - Q_{\text{PI}}\|_1 \approx 0$.
 - **Outputs:** L1 difference (`outputs/figures/q2_l1.png`) and execution time comparison (`outputs/figures/q2_times.png`).
 
 ### 3. Empirical Transition Kernel Estimation (Q3)
-- Simulated access to a generative transition model.
 - Estimated empirical transition probabilities with $K$ samples per state-action pair:
   $$\hat{P}(s' | s, a) = \frac{\text{Count}(s, a \to s')}{K}$$
 - Evaluated over multiple random seeds across $K \in \{5, 10, 15, 20, 25\}$.
@@ -54,7 +53,7 @@ Due to the $\mathcal{O}(N^4)$ scaling of the state space, transition matrices gr
 
 ---
 
-## 📁 Directory Layout
+## Directory Layout
 
 ```text
 assignment1-mdp-planning/
@@ -76,16 +75,16 @@ assignment1-mdp-planning/
 │   ├── induced_kernel.py       # P^pi sparse matrix projection
 │   └── induced_reward.py       # R^pi vector projection
 ├── outputs/
-│   └── figures/                # Pre-generated output plots
-├── reports/                    # Formal technical reports (PDFs)
+│   └── figures/                # Output plots
+├── reports/                    # Technical reports (PDFs)
 ├── main.py                     # Execution entrypoint
-├── requirements.txt            # Python dependencies
+├── requirements.txt            # Dependencies
 └── environment.yml             # Conda environment definition
 ```
 
 ---
 
-## 🏃 How to Run
+## How to Run
 
 1. **Install dependencies:**
    ```bash
