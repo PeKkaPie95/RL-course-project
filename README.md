@@ -1,8 +1,4 @@
-﻿# EE675: Reinforcement Learning Course Projects
-
-> **Course:** EE675: Introduction to Reinforcement Learning  
-> **Instructor:** Prof. Abhishek Sinha / Prof. Mondal  
-> **Institution:** Indian Institute of Technology Kanpur (IIT Kanpur)
+﻿# EE675: Reinforcement Learning Projects
 
 This repository contains Python implementations of Markov Decision Process (MDP) Planning and Deep Policy Gradient Reinforcement Learning for a 2D stochastic predator-prey grid-world environment.
 
